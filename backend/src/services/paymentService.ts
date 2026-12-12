@@ -61,7 +61,10 @@ export const createRazorpayOrder = async (
         console.error('Error creating Razorpay order:', error);
         return {
             success: false,
-            message: error.message || 'Failed to create Razorpay order',
+            // Razorpay SDK errors carry the reason in error.error.description, not error.message
+            message: error.statusCode === 401
+                ? 'Razorpay rejected the API keys - check RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET'
+                : error.error?.description || error.message || 'Failed to create Razorpay order',
         };
     }
 };
