@@ -64,6 +64,22 @@ export function DeliveryStatusProvider({ children }: { children: ReactNode }) {
     return () => stopTracking();
   }, [isOnline]);
 
+  // watchPosition stays quiet while the device is not moving, so also ask for the
+  // position on a timer. This keeps a waiting partner visible to nearby sellers.
+  useEffect(() => {
+    if (!isOnline || !navigator.geolocation) return;
+
+    const heartbeat = window.setInterval(() => {
+      navigator.geolocation.getCurrentPosition(handleLocationUpdate, handleLocationError, {
+        enableHighAccuracy: true,
+        maximumAge: 30000,
+        timeout: 15000,
+      });
+    }, 60000);
+
+    return () => window.clearInterval(heartbeat);
+  }, [isOnline]);
+
   const startTracking = () => {
     if (!navigator.geolocation) {
       setLocationError("Geolocation is not supported by your browser");

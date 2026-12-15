@@ -54,6 +54,7 @@ export interface IDelivery extends Document {
     type: "Point";
     coordinates: [number, number]; // [longitude, latitude]
   };
+  locationUpdatedAt?: Date; // Last time the app reported a location
   balance: number;
   cashCollected: number;
   pendingAdminPayout: number;
@@ -268,6 +269,9 @@ const DeliverySchema = new Schema<IDelivery>(
       coordinates: {
         type: [Number], // [longitude, latitude]
       },
+    },
+    locationUpdatedAt: {
+      type: Date,
     },
     balance: {
       type: Number,

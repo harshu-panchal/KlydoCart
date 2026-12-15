@@ -143,6 +143,9 @@ const SellerDashboard = lazyWithRetry(
   () => import("./modules/seller/pages/SellerDashboard"),
 );
 const SellerOrders = lazyWithRetry(() => import("./modules/seller/pages/SellerOrders"));
+const SellerNearbyDelivery = lazyWithRetry(
+  () => import("./modules/seller/pages/SellerNearbyDelivery"),
+);
 const SellerOrderDetail = lazyWithRetry(
   () => import("./modules/seller/pages/SellerOrderDetail"),
 );
@@ -495,6 +498,10 @@ function AppContent() {
                                     />
                                     <Route path="orders" element={<SellerOrders />} />
                                     <Route path="orders/:id" element={<SellerOrderDetail />} />
+                                    <Route
+                                      path="delivery-partners"
+                                      element={<SellerNearbyDelivery />}
+                                    />
                                     <Route
                                       path="category"
                                       element={<SellerCategory />}

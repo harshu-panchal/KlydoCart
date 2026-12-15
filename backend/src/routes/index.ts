@@ -22,6 +22,7 @@ import reportRoutes from "./reportRoutes";
 import adminWithdrawalRoutes from "./adminWithdrawalRoutes";
 import deliveryWalletRoutes from "./deliveryWalletRoutes";
 import sellerWalletRoutes from "./sellerWalletRoutes";
+import { getNearbyDeliveryPartners } from "../modules/seller/controllers/nearbyDeliveryController";
 import taxRoutes from "./taxRoutes";
 import customerProductRoutes from "./customerProductRoutes";
 import customerCategoryRoutes from "./customerCategoryRoutes";
@@ -168,6 +169,9 @@ router.use("/seller/reports", reportRoutes);
 
 // Wallet routes (protected, seller only)
 router.use("/seller/wallet", sellerWalletRoutes);
+
+// Nearby delivery partners (protected, seller only)
+router.get("/seller/nearby-delivery", authenticate, requireUserType("Seller"), getNearbyDeliveryPartners);
 
 // Tax routes (protected, seller/admin)
 router.use("/seller/taxes", taxRoutes);

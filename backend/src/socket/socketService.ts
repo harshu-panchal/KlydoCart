@@ -280,7 +280,8 @@ export const initializeSocket = (httpServer: HttpServer) => {
                     location: {
                         type: 'Point',
                         coordinates: [longitude, latitude]
-                    }
+                    },
+                    locationUpdatedAt: new Date()
                 });
             } catch (error) {
                 console.error(`❌ Error updating location for delivery boy ${deliveryBoyId}:`, error);

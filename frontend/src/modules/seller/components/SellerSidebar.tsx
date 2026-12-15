@@ -39,6 +39,7 @@ const menuItems: MenuItem[] = [
     ),
   },
   { label: "Orders", path: "/seller/orders" },
+  { label: "Delivery Partners", path: "/seller/delivery-partners" },
   { label: "Category", path: "/seller/category" },
   { label: "SubCategory", path: "/seller/subcategory" },
   {

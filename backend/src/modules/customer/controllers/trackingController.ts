@@ -170,6 +170,7 @@ export const updateDeliveryLocation = asyncHandler(
         type: "Point",
         coordinates: [longitude, latitude],
       },
+      locationUpdatedAt: new Date(),
     });
 
     // Emit update via Socket.io (will be handled in socket service)
@@ -226,6 +227,7 @@ export const updateGeneralLocation = asyncHandler(
       type: "Point",
       coordinates: [longitude, latitude],
     };
+    deliveryBoy.locationUpdatedAt = new Date();
 
     await deliveryBoy.save();
 
